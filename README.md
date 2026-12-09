@@ -13,7 +13,7 @@ The [Firebase](https://firebase.google.com/) CLI is also required for deploying 
 ```bash
 npx firebase-tools
 ```
-Run bootstrap which installs dependencies, creates the root [`.env`](.env) from [`.env.example`](.env.example) (only if missing), and generates the per-package env files. This also installs the `pre-commit` and `commit-msg` git hooks from [`lefthook.yaml`](lefthook.yaml):
+Run bootstrap which installs dependencies, creates the root [`.env`](.env) from [`.env.example`](.env.example) (only if missing), and generates the per-package env files. This also installs the `pre-commit` and conventional `commit-msg` git hooks from [`lefthook.yaml`](lefthook.yaml):
 ```bash
 pnpm run bootstrap
 ```
@@ -35,7 +35,7 @@ base64 -w 0 service-account.json
 ```bash
 [Convert]::ToBase64String([IO.File]::ReadAllBytes("C:\path\to\service-account.json"))
 ```
-Then set `FIREBASE_SERVICE_ACCOUNT_KEY_BASE64` in [`.env`](.env) with the terminal output for Firebase interactions. And can set `NEXT_PUBLIC_APP_NAME` with an application name. Finally set the same `NEXT_PUBLIC_FIREBASE_PROJECT_ID` in [`.env:26`](.env#L26) in [`.firebaserc:3`](.firebaserc#L3) `projects.default` so Firebase knows it is the project to use when calling the CLI. See [`ENV-VARS.md`](docs/ENV-VARS.md) for full variable reference.
+Then set `FIREBASE_SERVICE_ACCOUNT_KEY_BASE64` in [`.env`](.env) with the terminal output for Firebase interactions. And can set `NEXT_PUBLIC_APP_NAME` with an application name. Finally set the same `NEXT_PUBLIC_FIREBASE_PROJECT_ID` in [`.env:25`](.env#L25) in [`.firebaserc:3`](.firebaserc#L3) `projects.default` so Firebase knows it is the project to use when calling the CLI. See [`ENV-VARS.md`](docs/ENV-VARS.md) for full variable reference.
 
 Next deploy the Firestore rules:
 ```bash
