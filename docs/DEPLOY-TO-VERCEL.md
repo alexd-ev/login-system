@@ -26,49 +26,8 @@ Still on the same screen, expand 'Environment Variables' and add each row below.
 
 Deploy and wait for the build to finish. Vercel may add a unique hash to the subdomain of the app URL. If so go to the project and delete the `NEXT_PUBLIC_APP_URL` variable and recreate with the 'Config' option with the URL Vercel gave as the value, then redeploy. Once it's live go to the public URL.
 
-## Authorize the Vercel domain in Firebase
+## Authorise the Vercel domain in Firebase
+This step is needed for Google sign-in functionality on the deployed URL. Because `signInWithPopup`/`signInWithRedirect` only works from hosts listed in
+Firebase Auth's Authorised domains, a new Vercel deployment is a new hostname.
 
-Google sign-in (`signInWithPopup`/`signInWithRedirect`) only works from hosts listed in
-Firebase Auth's **Authorized domains**. A new Vercel deployment is a new hostname, so
-without this step the popup fails with:
-
-```text
-auth/unauthorized-domain
-This domain is not authorized for OAuth operations for your Firebase project.
-Edit the list of authorized domains from the Firebase console.
-```
-
-In the [Firebase console](https://console.firebase.google.com) open
-**Authentication → Settings → Authorized domains → Add domain** and add the exact
-Vercel hostname, without a path or protocol, for example:
-
-```text
-login-system-alex-9269.vercel.app
-login-system-git-main-alex-9269.vercel.app
-```
-
-Add every hostname you actually serve from — production and any preview URLs you test.
-Firebase does not support wildcards, and Vercel preview hostnames change per deployment,
-so add the specific preview host when you need to test sign-in on one.
-
-To add domains programmatically with the Identity Toolkit Admin API:
-
-```bash
-PROJECT_ID=login-system-5a5b1
-
-# Read the current list first so you don't overwrite it.
-curl -s \
-  -H "Authorization: Bearer $(gcloud auth print-access-token)" \
-  "https://identitytoolkit.googleapis.com/admin/v2/projects/$PROJECT_ID/config" \
-  | jq .authorizedDomains
-
-curl -s -X PATCH \
-  -H "Authorization: Bearer $(gcloud auth print-access-token)" \
-  -H "Content-Type: application/json" \
-  "https://identitytoolkit.googleapis.com/admin/v2/projects/$PROJECT_ID/config?updateMask=authorizedDomains" \
-  -d '{"authorizedDomains":["localhost","login-system-5a5b1.firebaseapp.com","login-system-5a5b1.web.app","login-system-alex-9269.vercel.app","login-system-git-main-alex-9269.vercel.app"]}' \
-  | jq .authorizedDomains
-```
-
-The PATCH replaces the whole list, so include the existing entries in the request.
-Changes take effect immediately; reload the app before retrying sign-in.
+In the [Firebase console](https://console.firebase.google.com) select the correct project, Authentication > Settings > Authorised domains > Add domain and add the exact Vercel URL. This can also be done with the Vercel preview development URLs. Reload the web app.
