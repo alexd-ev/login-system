@@ -7,10 +7,10 @@ On the 'Configure Project' screen:
 
 | Field | Set to |
 |-------|--------|
-| Framework Preset | Next.js (should auto-detect) |
-| Root Directory | 'Edit' next to it -> select `frontend` -> Continue |
+| Root Directory | `frontend` |
+| Application Preset | Next.js (if not auto-detect) |
 
-Still on the same screen, expand 'Environment Variables' and add each row below. For each one: type the name in the left box, the value in the right box, click Add.
+Still on the same screen, expand 'Environment Variables' and add each row below. For each one: type the name in the left box, the value in the right box, click Add. Or can import [`.env`](../.env). Hide the `FIREBASE_SERVICE_ACCOUNT_KEY_BASE64` value after saving and remove `CORS_ORIGIN` and `PORT` on import. For the `NEXT_PUBLIC_APP_URL` can use this format: `https://<project_name>.vercel.app/`
 
 | Name |
 |------|
@@ -24,4 +24,4 @@ Still on the same screen, expand 'Environment Variables' and add each row below.
 | `NEXT_PUBLIC_APP_URL` |
 | `NEXT_PUBLIC_APP_NAME` |
 
-Deploy and wait for the build to finish. Once its live go to the public URL.
+Deploy and wait for the build to finish. Vercel may add a unique hash to the subdomain of the app URL. If so go to the project and delete the `NEXT_PUBLIC_APP_URL` variable and recreate with the 'Config' option with the URL Vercel gave as the value, then redeploy. Once it's live go to the public URL.
