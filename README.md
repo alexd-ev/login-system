@@ -5,7 +5,7 @@ A Next.js frontend + Firebase monorepo login system project. The basic login sys
 For the full system architecture see [`ARCHITECTURE.md`](docs/ARCHITECTURE.md). For [Vercel](https://vercel.com) (free) frontend deployment see [`DEPLOY-TO-VERCEL.md`](docs/DEPLOY-TO-VERCEL.md), and for CI/CD setup see [`CI-CD.md`](docs/CI-CD.md).
 
 ## Technical Specification
-[Node.js 22+](https://nodejs.org/en) and [pnpm 10+](https://pnpm.io/) are required. If `npm` is already installed, can install `pnpm` globally by running this command in a terminal:
+[Node.js 22+](https://nodejs.org/en) and [pnpm](https://pnpm.io/) are required. If `npm` is already installed, can install `pnpm` globally by running this command in a terminal:
 ```bash
 npm install -g pnpm
 ```
@@ -59,12 +59,12 @@ login-system/
 │   │   └── deploy.yaml             - CD Firestore rules
 │   ├── dependabot.yaml             - Dependencies monitoring
 │   └── pull_request_template.md    - Any pull request body template
-├── backend/                        - Cloud Functions v2 — Express fat-lambda
+├── backend/                        - Cloud Functions v2; Express fat-lambda
 │   ├── node_modules/               - Generated project packages
 │   ├── src/
 │   │   ├── app.ts                  - Express app factory
 │   │   ├── routes/                 - One file per resource
-│   │   ├── middleware/             - auth (ID token → req.user), errorHandler (RFC 9457)
+│   │   ├── middleware/             - auth (ID token -> req.user), errorHandler (RFC 9457)
 │   │   └── lib/                    - firebase (Admin singleton), errors (HttpError), zodConverter
 │   ├── tests/                      - Unit tests
 │   ├── .prettierrc                 - Prettier formatting
