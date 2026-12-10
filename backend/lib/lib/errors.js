@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.HttpError = void 0;
 /**
- * HttpError — the single error type for the API.
+ * HttpError: the single error type for the API.
  *
  * Throw it (or pass it to next()) from any route handler; the errorHandler
  * middleware renders it as an RFC 9457 Problem Details response:

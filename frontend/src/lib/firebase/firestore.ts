@@ -4,7 +4,7 @@ import type { UserProfile } from '@/types/firestore'
 
 /**
  * Creates a typed Firestore collection reference.
- * Use this factory to add new collections — see docs/FIRESTORE-SCHEMA.md
+ * Use this factory to add new collections - see docs/FIRESTORE-SCHEMA.md
  */
 function typedCollection<T extends DocumentData>(path: string): CollectionReference<T> {
     return collection(getClientDb(), path) as CollectionReference<T>

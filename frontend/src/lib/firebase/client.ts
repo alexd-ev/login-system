@@ -34,7 +34,7 @@ function getServices(): Services {
     if (missing.length > 0) {
         throw new Error(
             `Firebase web config is incomplete (missing: ${missing.join(', ')}). ` +
-                'In Firebase Console → Project settings → Your apps, open or add a web app and copy ' +
+                'In Firebase Console -> Project settings -> Your apps, open or add a web app and copy ' +
                 'the config into frontend/.env.local. See README.md (environment variables).'
         )
     }

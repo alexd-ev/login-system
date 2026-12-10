@@ -29,7 +29,7 @@ export interface AuthenticatedRequest extends Request {
 }
 
 /**
- * Auth middleware — expects `Authorization: Bearer <Firebase ID token>`.
+ * Auth middleware expects `Authorization: Bearer <Firebase ID token>`.
  * On success attaches the user: `const { user } = req as AuthenticatedRequest`.
  */
 export function createAuthMiddleware(verifyToken: VerifyToken) {

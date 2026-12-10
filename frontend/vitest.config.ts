@@ -12,7 +12,7 @@ export default defineConfig({
         provider: 'v8',
         reporter: ['text', 'json', 'html'],
         exclude: [
-            'src/components/ui/**', // shadcn components — not hand-authored
+            'src/components/ui/**', // shadcn components not hand-authored
             '**/*.d.ts',
             '**/*.config.*',
             'src/app/**', // pages tested via E2E, not unit tests

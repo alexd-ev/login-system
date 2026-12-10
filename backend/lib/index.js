@@ -5,7 +5,7 @@ const https_1 = require("firebase-functions/v2/https");
 const app_1 = require("./app");
 const app = (0, app_1.createApp)();
 /**
- * Main API Cloud Function — Express fat-lambda pattern.
+ * Main API Cloud Function; Express fat-lambda pattern.
  * All routes are handled by the Express app.
  *
  * Deployed URL: https://{region}-{project}.cloudfunctions.net/api

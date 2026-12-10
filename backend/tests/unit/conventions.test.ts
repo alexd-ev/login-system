@@ -1,5 +1,5 @@
 /**
- * Convention tests — enforce the two backend rules that silently drift:
+ * Convention tests enforce the two backend rules that silently drift:
  *
  *   1. Firebase Admin is imported ONLY via src/lib/firebase.ts
  *      (single initialization point; tests can mock one module)

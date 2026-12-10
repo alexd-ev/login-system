@@ -14,7 +14,7 @@ const verifyFirebaseToken = async (token) => {
 };
 exports.verifyFirebaseToken = verifyFirebaseToken;
 /**
- * Auth middleware — expects `Authorization: Bearer <Firebase ID token>`.
+ * Auth middleware expects `Authorization: Bearer <Firebase ID token>`.
  * On success attaches the user: `const { user } = req as AuthenticatedRequest`.
  */
 function createAuthMiddleware(verifyToken) {
