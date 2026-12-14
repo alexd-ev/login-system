@@ -41,3 +41,6 @@ allowBuilds:
     protobufjs: true
     sharp: true
     unrs-resolver: true
+
+minimumReleaseAgeExclude:
+    - vite@8.4.3
