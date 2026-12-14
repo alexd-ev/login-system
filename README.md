@@ -4,6 +4,8 @@ A Next.js frontend + Firebase monorepo login system project. The basic login sys
 
 For the full system architecture see [`ARCHITECTURE.md`](docs/ARCHITECTURE.md). For [Vercel](https://vercel.com) (free) frontend deployment see [`DEPLOY-TO-VERCEL.md`](docs/DEPLOY-TO-VERCEL.md), and for CI/CD setup see [`CI-CD.md`](docs/CI-CD.md).
 
+Note: this repo's production deployment fails at the moment as there is no personal Firebase project.
+
 ## Technical Specification
 [Node.js 22+](https://nodejs.org/en) and [pnpm](https://pnpm.io/) are required. If `npm` is already installed, can install `pnpm` globally by running this command in a terminal:
 ```bash
